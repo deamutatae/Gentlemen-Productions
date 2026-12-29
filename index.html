@@ -1147,7 +1147,7 @@ function repoApply() {
 function repoImages() {
   Object.keys(Repo.images).forEach(function (key) {
     var i = key.indexOf(':'), kind = key.slice(0, i), name = key.slice(i + 1);
-    var list = { char: chars, path: cfg.paths, element: cfg.elements, bond: cfg.bonds, banner: banners }[kind] || [];
+    var list = { char: chars, banner: banners }[kind] || [];
     list.forEach(function (x) { if (x.id === name || E.slug(x.name) === name) Img.urls[kind + ':' + x.id] = Repo.images[key]; });
   });
 }
@@ -1155,7 +1155,7 @@ function repoDownload(which) {
   var out;
   if (which === 'characters') out = '[\n' + chars.map(function (c) { return JSON.stringify(c); }).join(',\n') + '\n]\n';
   else if (which === 'settings') {
-    var rules = clone(cfg); delete rules.paths; delete rules.elements; delete rules.bonds; delete rules.repoSeen;
+    var rules = clone(cfg); delete rules.repoSeen;
     out = JSON.stringify({ rules: rules, banners: banners }, null, 2);
   } else out = JSON.stringify(cfg[which], null, 2);
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'application/json' })); a.download = which + '.json';
