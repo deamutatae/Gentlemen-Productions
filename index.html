@@ -1814,110 +1814,27 @@ function renderAdminBanners() {
 }
 
 /* ================= tabs ================= */
-var TABS = ['info', 'pull', 'shop', 'coll', 'prof', 'hist', 'admin'],
-    ADMIN = ['chars', 'banners', 'shop', 'stats', 'rules', 'save'];
-
-function showTab(t) {
-  ui.tab = t;
-  TABS.forEach(function (k) { $('#p-' + k).hidden = k !== t; });
-  document.querySelectorAll('#tabs button').forEach(function (b) {
-    b.setAttribute('aria-selected', b.dataset.tab === t);
-  });
-
-  if (t === 'pull') renderPull();
-  if (t === 'coll') renderColl();
-  if (t === 'hist') renderHist();
-  if (t === 'shop') renderShop();
-  if (t === 'prof') renderProfile();
-  if (t === 'info') renderInfoTab();
-  if (t === 'admin') showAdmin(ui.admin);
+/* ================= tabs ================= */
+var TABS = ['info', 'pull', 'coll', 'prof', 'ach', 'hist', 'admin'], ADMIN = ['chars', 'bonds', 'banners', 'rules', 'player', 'save'];
+var PASS_HASH = 'e8a69e248400d7d14c31cdd01baab8bcec05b77a2373455e24e6b8ccc1d91210', unlocked = false;
+function applyLock() {
+  document.body.classList.toggle('locked', !unlocked);
+  $('#admin-tab').textContent = unlocked ? 'Admin' : 'Progress';
+  $('#lock-form').hidden = unlocked;
+  if (!unlocked) { ui.admin = 'save'; ui.infoEdit = false; }
 }
-
-/* ================= admin authentication ================= */
-var PASS_HASH = 'e8a69e248400d7d14c31cdd01baab8bcec05b77a2373455e24e6b8ccc1d91210';
-var unlocked = false;
-
+function setLock(open) {
+  unlocked = open;
+  try { if (open) sessionStorage.setItem('gp-admin', PASS_HASH); else sessionStorage.removeItem('gp-admin'); } catch (e) {}
+  ui.admin = open ? 'chars' : 'save'; applyLock(); showTab(ui.tab);
+}
 function tryUnlock() {
-  var code = $('#admin-pass').value,
-      msg = $('#admin-msg');
-
-  if (!code) return;
-
-  crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)).then(function (buf) {
-    var hash = Array.prototype.map.call(new Uint8Array(buf), function (x) {
-      return ('0' + x.toString(16)).slice(-2);
-    }).join('');
-
-    if (hash !== PASS_HASH) {
-      msg.textContent = 'Wrong code.';
-      return;
-    }
-
-    unlocked = true;
-    document.body.classList.remove('locked');
-    $('#admin-pass').value = '';
-    msg.textContent = '';
-    showAdmin('chars');
+  var box = $('#admin-pass');
+  crypto.subtle.digest('SHA-256', new TextEncoder().encode(box.value)).then(function (buf) {
+    var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    box.value = '';
+    if (hex === PASS_HASH) { setLock(true); toast('Admin unlocked'); } else toast('Wrong password.');
   });
-}
-
-function showAdmin(s) {
-  if (!unlocked) s = 'save';
-
-  ui.admin = s;
-
-  ADMIN.forEach(function (k) {
-    $('#a-' + k).hidden = k !== s;
-  });
-
-  document.querySelectorAll('#subtabs button').forEach(function (b) {
-    b.setAttribute('aria-selected', b.dataset.sub === s);
-  });
-
-  if (s === 'chars') renderChars();
-  if (s === 'banners') renderAdminBanners();
-  if (s === 'shop') renderAdminShop();
-  if (s === 'stats') renderStats();
-  if (s === 'rules') renderRules();
-
-  if (s === 'save') {
-    $('#save-out').value = JSON.stringify(snapshot());
-    renderSyncStatus();
-    undoInfo();
-  }
-}
-
-function armed(btn, text) {
-  if (btn.dataset.armed) {
-    delete btn.dataset.armed;
-    btn.textContent = btn.dataset.label;
-    return true;
-  }
-
-  btn.dataset.label = btn.textContent;
-  btn.dataset.armed = '1';
-  btn.textContent = text;
-
-  setTimeout(function () {
-    if (btn.dataset.armed) {
-      delete btn.dataset.armed;
-      btn.textContent = btn.dataset.label;
-    }
-  }, 4000);
-
-  return false;
-}
-
-function refreshAll() {
-  repoImages();
-  applyTheme();
-  renderTop();
-  showTab(ui.tab);
-
-  if (ui.modalChar && !$('#modal').hidden) {
-    if (ui.modalKind === 'edit') charEditor(ui.modalChar);
-    else charModal(ui.modalChar);
-  }
 }
 /* players may only restore progress, never characters or rules */
 function loadData(d, progressOnly) {
