@@ -2,7 +2,7 @@
   "rules": {
     "ver": 2,
     "pullCost": 120,
-    "startGems": 3200,
+    "startGems": 120,
     "incomeBase": 100,
     "incomeCapHours": 24,
     "maxFragments": 6,
