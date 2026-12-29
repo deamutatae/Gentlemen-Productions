@@ -2009,7 +2009,7 @@ document.addEventListener('click', function (e) {
       touchSetup(); renderChars(); toast(ids.length + (play ? ' added to ' + play : ' removed from their play')); break;
     case 'unlock': tryUnlock(); break;
     case 'lock': setLock(false); toast('Admin locked'); break;
-    case 'gh-dl': downloadGitHubFile(el.dataset.file); break;
+    case 'gh-dl': repoDownload(el.dataset.file); break;
     case 'p-all': if (armed(el, 'Click again')) bulk(function () { chars.forEach(function (c) { if (!state.owned[c.id]) state.owned[c.id] = 1; }); }); break;
     case 'p-max': if (armed(el, 'Click again')) bulk(function () { chars.forEach(function (c) { state.owned[c.id] = cfg.maxFragments + 1; }); }); break;
     case 'p-none': if (armed(el, 'Click again')) bulk(function () { state.owned = {}; }); break;
