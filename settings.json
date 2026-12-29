@@ -53,6 +53,28 @@
       "rare": 30
     },
     "shopFeatured": [],
+    "gemPacks": [
+      {
+        "id": "small",
+        "name": "Handful of gems",
+        "gems": 800
+      },
+      {
+        "id": "medium",
+        "name": "Pouch of gems",
+        "gems": 3200
+      },
+      {
+        "id": "large",
+        "name": "Chest of gems",
+        "gems": 8000
+      },
+      {
+        "id": "huge",
+        "name": "Vault of gems",
+        "gems": 16000
+      }
+    ],
     "info": [
       {
         "body": "Collect **The Gentlemen**, the real people who make our shows happen, and **The Productions**, the characters we have brought to the stage.",
@@ -180,10 +202,18 @@
           "laetitia-yzebaert",
           "eliana-ferreira-martins",
           "lotte-delporte",
-          "sienna-de-jans"
+          "sienna-de-jans",
+          "jelle-delporte",
+          "ingrid-meiresonne",
+          "kimberley-lebrun",
+          "sebastiaan-smeesters",
+          "nancy-keerstock",
+          "elise-baert"
         ],
         "mythic": [
-          "robin-de-keukeleire"
+          "robin-de-keukeleire",
+          "nick-geeraert",
+          "elise-baert"
         ]
       },
       "group": "standard",
