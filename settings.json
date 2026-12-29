@@ -1,0 +1,241 @@
+{
+  "rules": {
+    "ver": 2,
+    "pullCost": 160,
+    "startGems": 3200,
+    "incomeBase": 40,
+    "incomeCapHours": 12,
+    "maxFragments": 6,
+    "tiers": {
+      "mythic": {
+        "label": "Headliner",
+        "color": "#ff2aa1",
+        "gems": 5,
+        "base": 0.0015,
+        "soft": 120,
+        "hard": 150,
+        "featureChance": 0.5
+      },
+      "legendary": {
+        "label": "Featured",
+        "color": "#00e5e5",
+        "gems": 4,
+        "base": 0.006,
+        "soft": 74,
+        "hard": 90,
+        "featureChance": 0.5
+      },
+      "epic": {
+        "label": "Ensemble",
+        "color": "#8b5cff",
+        "gems": 3,
+        "base": 0.051,
+        "soft": 8,
+        "hard": 10,
+        "featureChance": 0.5
+      },
+      "rare": {
+        "label": "Apprentice",
+        "color": "#c9d1dc",
+        "gems": 2
+      }
+    },
+    "shopGems": {
+      "mythic": 40000,
+      "legendary": 16000,
+      "epic": 2400,
+      "rare": 600
+    },
+    "shopDust": {
+      "mythic": 800,
+      "legendary": 320,
+      "epic": 120,
+      "rare": 30
+    },
+    "shopFeatured": [],
+    "gemPacks": [
+      {
+        "gems": 800,
+        "id": "small",
+        "name": "Handful of gems"
+      },
+      {
+        "gems": 3200,
+        "id": "medium",
+        "name": "Pouch of gems"
+      },
+      {
+        "gems": 8000,
+        "id": "large",
+        "name": "Chest of gems"
+      },
+      {
+        "gems": 16000,
+        "id": "huge",
+        "name": "Vault of gems"
+      }
+    ],
+    "info": [
+      {
+        "body": "Collect **The Gentlemen**, the real people who make our shows happen, and **The Productions**, the characters we have brought to the stage.",
+        "title": "Welcome to Gentlemen Productions"
+      },
+      {
+        "body": "Every pull costs **{pullCost} gems**. The top three tiers are checked in order: **{mythic.name}** at {mythic.base}, **{legendary.name}** at {legendary.base} and **{epic.name}** at {epic.base}. If none hits, the pull is a **{rare.name}**.",
+        "title": "How a pull works"
+      },
+      {
+        "body": "Each top tier counts the pulls since its last hit. The chance climbs from the soft pity pull and is certain at hard pity.\n\n- **{mythic.name}**: soft {mythic.soft}, hard {mythic.hard}\n- **{legendary.name}**: soft {legendary.soft}, hard {legendary.hard}\n- **{epic.name}**: soft {epic.soft}, hard {epic.hard}\n\nA higher hit also resets the tiers below it.",
+        "title": "Pity"
+      },
+      {
+        "body": "A top-tier hit on a banner with featured characters is a featured one {legendary.feature} of the time. If it is not, the next one is guaranteed. Banners in the same pity pool share counters: {pools}. Limited characters only appear on banners that feature them.",
+        "title": "Banners"
+      },
+      {
+        "body": "Every extra copy of a character adds an autograph, up to {maxAutographs}.",
+        "title": "Autographs"
+      },
+      {
+        "body": "A bond links a Gentleman to a character they played. Open any character to see their bonds. Own both sides to complete one; the Profile tab keeps count.",
+        "title": "Bonds"
+      },
+      {
+        "body": "You start with **{startGems} gems** and earn **{income} gems per hour**, building up for at most {incomeCap} hours.",
+        "title": "Gems"
+      },
+      {
+        "body": "Some characters have links, such as social media pages. Cards with a small arrow have them: open the card to visit.",
+        "title": "Links"
+      },
+      {
+        "body": "Complete sets to unlock achievements. When new characters join, a set asks for them too.",
+        "title": "Achievements"
+      }
+    ],
+    "links": [
+      {
+        "a": "robin-de-keukeleire",
+        "c": "romeo"
+      },
+      {
+        "a": "lotte-delporte",
+        "c": "juliet"
+      },
+      {
+        "a": "kobe-de-keukeleire",
+        "c": "paris"
+      },
+      {
+        "a": "danae-devlemynck",
+        "c": "ella"
+      },
+      {
+        "a": "sandrine-geeraert",
+        "c": "tibby"
+      },
+      {
+        "a": "laetitia-yzebaert",
+        "c": "margeria"
+      },
+      {
+        "a": "frauke-verhoeven",
+        "c": "q-t"
+      },
+      {
+        "a": "eliana-ferreira-martins",
+        "c": "shorty"
+      },
+      {
+        "a": "sienna-de-jans",
+        "c": "willy"
+      },
+      {
+        "a": "cilou-van-den-hende",
+        "c": "benny"
+      },
+      {
+        "a": "amira-el-marcouchi",
+        "c": "ensemble"
+      },
+      {
+        "a": "aurelie-walgraeve",
+        "c": "ensemble"
+      },
+      {
+        "a": "jolien-van-loo",
+        "c": "ensemble"
+      },
+      {
+        "a": "mare-de-clercq",
+        "c": "ensemble"
+      },
+      {
+        "a": "elize-van-daele",
+        "c": "ensemble"
+      },
+      {
+        "a": "mai-te-verbeeck",
+        "c": "ensemble"
+      }
+    ],
+    "textVer": 2
+  },
+  "banners": [
+    {
+      "blurb": "All people and helping hands of Gentlemen Productions.",
+      "featured": {
+        "epic": [
+          "amira-el-marcouchi",
+          "jolien-van-loo",
+          "aurelie-walgraeve",
+          "mai-te-verbeeck",
+          "elize-van-daele",
+          "mare-de-clercq"
+        ],
+        "legendary": [
+          "danae-devlemynck",
+          "cilou-van-den-hende",
+          "frauke-verhoeven",
+          "kobe-de-keukeleire",
+          "sandrine-geeraert",
+          "laetitia-yzebaert",
+          "eliana-ferreira-martins",
+          "lotte-delporte",
+          "sienna-de-jans"
+        ],
+        "mythic": [
+          "robin-de-keukeleire"
+        ]
+      },
+      "group": "standard",
+      "id": "standard",
+      "name": "The Gentlemen"
+    },
+    {
+      "blurb": "All characters of our 5th show Romeo & Juliet (6-7 November 2026)",
+      "featured": {
+        "epic": [
+          "ensemble"
+        ],
+        "legendary": [
+          "shorty",
+          "willy",
+          "tibby",
+          "ella",
+          "benny",
+          "margeria",
+          "q-t"
+        ],
+        "mythic": [
+          "juliet",
+          "paris",
+          "romeo"
+        ]
+      },
+      "group": "ascension",
+      "id": "ascension-1",
+      "name": "Romeo & Juliet"
+    }
+  ]
+}
