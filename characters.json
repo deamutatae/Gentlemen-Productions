@@ -25,5 +25,12 @@
 {"id":"benny","name":"Benny","kind":"production","tier":"legendary","limited":true,"desc":"","role":"Romeo's Cousin","links":[],"roles":[],"production":"Romeo & Juliet"},
 {"id":"shorty","name":"Shorty","kind":"production","tier":"legendary","limited":true,"desc":"","role":"Calm Observator","links":[],"roles":[],"production":"Romeo & Juliet"},
 {"id":"willy","name":"Willy","kind":"production","tier":"legendary","limited":true,"desc":"","role":"Confused Newcomer","links":[],"roles":[],"production":"Romeo & Juliet"},
-{"id":"ensemble","name":"Ensemble","kind":"production","tier":"epic","limited":true,"desc":"","role":"Ensemble","links":[],"roles":[],"production":"Romeo & Juliet"}
+{"id":"ensemble","name":"Ensemble","kind":"production","tier":"epic","limited":true,"desc":"","role":"Ensemble","links":[],"roles":[],"production":"Romeo & Juliet"},
+{"id":"nancy-keerstock","name":"Nancy Keerstock","kind":"company","tier":"legendary","limited":false,"roles":[],"production":"","role":"","links":[],"desc":""},
+{"id":"kimberley-lebrun","name":"Kimberley Lebrun","kind":"company","tier":"legendary","limited":false,"roles":[],"production":"","role":"","links":[],"desc":""},
+{"id":"ingrid-meiresonne","name":"Ingrid Meiresonne","kind":"company","tier":"legendary","limited":false,"roles":[],"production":"","role":"","links":[],"desc":""},
+{"id":"sebastiaan-smeesters","name":"Sebastiaan Smeesters","kind":"company","tier":"legendary","limited":false,"roles":[],"production":"","role":"","links":[],"desc":""},
+{"id":"nick-geeraert","name":"Nick Geeraert","kind":"company","tier":"mythic","limited":false,"roles":["Technical Director"],"production":"","role":"","links":[],"desc":""},
+{"id":"jelle-delporte","name":"Jelle Delporte","kind":"company","tier":"legendary","limited":false,"roles":["Digital Producer"],"production":"","role":"","links":[],"desc":""},
+{"id":"elise-baert","name":"Elise Baert","kind":"company","tier":"legendary","limited":false,"desc":"","role":"","links":[],"roles":["Scriptwriter","Social Media Manager"],"production":""}
 ]
