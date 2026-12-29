@@ -2130,11 +2130,13 @@ document.addEventListener('keydown', function (e) {
 });
 
 load();
-applyLock();
 applyTheme();
 renderTop();
 renderPull();
-imgInit().then(syncInit).then(function () { refreshAll(); });
+Promise.all([imgInit().then(syncInit), repoFetch()]).then(function () {
+  repoApply(); repoImages(); refreshAll();
+  if (Repo.errors.length) toast('There is a typing mistake in ' + Repo.errors.map(function (n) { return n; }).join(', ') + ', so it was not loaded.');
+});
 setInterval(renderTop, 15000);
 })();
 </script>
