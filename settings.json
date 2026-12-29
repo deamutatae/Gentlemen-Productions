@@ -1,5 +1,5 @@
 {
-  "ver": 3,
+ "rules": {
     "ver": 2,
     "pullCost": 160,
     "startGems": 3200,
@@ -53,63 +53,6 @@
       "rare": 30
     },
     "shopFeatured": [],
-    "banners": [
-      {
-        "blurb": "All people and helping hands of Gentlemen Productions.",
-        "featured": {
-          "epic": [
-            "amira-el-marcouchi",
-            "jolien-van-loo",
-            "aurelie-walgraeve",
-            "mai-te-verbeeck",
-            "elize-van-daele",
-            "mare-de-clercq"
-          ],
-          "legendary": [
-            "danae-devlemynck",
-            "cilou-van-den-hende",
-            "frauke-verhoeven",
-            "kobe-de-keukeleire",
-            "sandrine-geeraert",
-            "laetitia-yzebaert",
-            "eliana-ferreira-martins",
-            "lotte-delporte",
-            "sienna-de-jans"
-          ],
-          "mythic": [
-            "robin-de-keukeleire"
-          ]
-        },
-        "group": "standard",
-        "id": "standard",
-        "name": "The Gentlemen"
-      },
-      {
-        "blurb": "All characters of our 5th show Romeo & Juliet (6-7 November 2026)",
-        "featured": {
-          "epic": [
-            "ensemble"
-          ],
-          "legendary": [
-            "shorty",
-            "willy",
-            "tibby",
-            "ella",
-            "benny",
-            "margeria",
-            "q-t"
-          ],
-          "mythic": [
-            "juliet",
-            "paris",
-            "romeo"
-          ]
-        },
-        "group": "ascension",
-        "id": "ascension-1",
-        "name": "Romeo & Juliet"
-      }
-    ],
     "gemPacks": [
       {
         "gems": 800,
@@ -168,7 +111,11 @@
       {
         "body": "Complete sets to unlock achievements. When new characters join, a set asks for them too.",
         "title": "Achievements"
-     "banners": [
+     }
+    ],
+    "infoV4": 1
+  },
+"banners": [
   {
     "blurb": "All people and helping hands of Gentlemen Productions.",
     "featured": {
@@ -223,6 +170,7 @@
     "group": "ascension",
     "id": "ascension-1",
     "name": "Romeo & Juliet"
-  }
- ],     
+      }
+    }
+  ]
 }
