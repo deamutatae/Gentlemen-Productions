@@ -1078,6 +1078,71 @@ function applyTheme() {
   E.TIERS.forEach(function (t) { r.setProperty('--r-' + t, cfg.tiers[t].color || '#ffffff'); });
 }
 
+/* ================= files in the GitHub repository ================= */
+var Repo = { data: {}, images: {}, errors: [] };
+function repoGet(name) {
+  return fetch(name, { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) return null;
+    return r.text().then(function (t) {
+      try { return { value: JSON.parse(t), hash: E.hashStr(t) }; } catch (x) { Repo.errors.push(name); return null; }
+    });
+  }, function () { return null; });
+}
+function repoFetch() {
+  var names = ['settings', 'paths', 'elements', 'bonds', 'characters'];
+  return Promise.all(names.map(function (n) { return repoGet(n + '.json'); }).concat(repoGet('images.json'))).then(function (all) {
+    names.forEach(function (n, i) { if (all[i]) Repo.data[n] = all[i]; });
+    Repo.images = all[names.length] ? all[names.length].value : {};
+  });
+}
+/* A file replaces what is saved in the browser whenever its contents have changed. Gems, pulls and owned characters are never touched. */
+function repoApply() {
+  var seen = cfg.repoSeen || {};
+  function changed(n) { var d = Repo.data[n]; return d && seen[n] !== d.hash ? d : null; }
+  var done = {}, d;
+  if ((d = changed('settings')) && d.value && d.value.rules) {
+    var rules = clone(d.value.rules); rules.paths = cfg.paths; rules.elements = cfg.elements; rules.bonds = cfg.bonds;
+    cfg = mergeCfg(rules);
+    if (Array.isArray(d.value.banners) && d.value.banners.length) {
+      banners = clone(d.value.banners);
+      banners.forEach(function (b) { b.featured = b.featured || { mythic: [], legendary: [], epic: [] }; });
+    }
+    done.settings = d.hash;
+  }
+  ['paths', 'elements', 'bonds'].forEach(function (n) {
+    var f = changed(n); if (f && Array.isArray(f.value)) { cfg[n] = clone(f.value); done[n] = f.hash; }
+  });
+  if ((d = changed('characters')) && Array.isArray(d.value) && d.value.length) {
+    var wasSample = placeholder;
+    chars = d.value.map(fixChar); placeholder = false; map = E.charMap(chars);
+    if (wasSample && !(Repo.data.settings && Repo.data.settings.value.banners)) banners = E.defaultBanners(chars);
+    done.characters = d.hash;
+  }
+  cfg.repoSeen = seen;
+  Object.keys(done).forEach(function (n) { seen[n] = done[n]; });
+  if (!banners.some(function (b) { return b.id === ui.banner; })) ui.banner = banners[0].id;
+  if (!banners.some(function (b) { return b.id === ui.adminBanner; })) ui.adminBanner = banners[0].id;
+  if (Object.keys(done).length) save();
+}
+/* Pictures in the images folder win over pictures saved in the browser. */
+function repoImages() {
+  Object.keys(Repo.images).forEach(function (key) {
+    var i = key.indexOf(':'), kind = key.slice(0, i), name = key.slice(i + 1);
+    var list = { char: chars, path: cfg.paths, element: cfg.elements, bond: cfg.bonds, banner: banners }[kind] || [];
+    list.forEach(function (x) { if (x.id === name || E.slug(x.name) === name) Img.urls[kind + ':' + x.id] = Repo.images[key]; });
+  });
+}
+function repoDownload(which) {
+  var out;
+  if (which === 'characters') out = '[\n' + chars.map(function (c) { return JSON.stringify(c); }).join(',\n') + '\n]\n';
+  else if (which === 'settings') {
+    var rules = clone(cfg); delete rules.paths; delete rules.elements; delete rules.bonds; delete rules.repoSeen;
+    out = JSON.stringify({ rules: rules, banners: banners }, null, 2);
+  } else out = JSON.stringify(cfg[which], null, 2);
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], { type: 'application/json' })); a.download = which + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+   
 /* shared setup: roster, rules, banners, attributes. Kept in the artifact's storage when it is available. */
 var Sync = { doc: null, ready: false, status: 'Saved in this browser only.', timer: null, busy: false };
 function setupPayload() { return clone({ cfg: cfg, chars: chars, banners: banners, imgRefs: Img.refs, placeholder: placeholder, updatedAt: setupAt }); }
