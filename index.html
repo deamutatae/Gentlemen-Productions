@@ -1814,9 +1814,9 @@ function renderAdminBanners() {
 }
 
 /* ================= tabs ================= */
-/* ================= tabs ================= */
 var TABS = ['info', 'pull', 'coll', 'prof', 'ach', 'hist', 'admin'], ADMIN = ['chars', 'bonds', 'banners', 'rules', 'player', 'save'];
-var PASS_HASH = 'e8a69e248400d7d14c31cdd01baab8bcec05b77a2373455e24e6b8ccc1d91210', unlocked = false;
+var PASS_HASH = 'e8a69e248400d7d14c31cdd01baab8bcec05b77a2373455e24e6b8ccc1d91210'; 
+var unlocked = false;
 function applyLock() {
   document.body.classList.toggle('locked', !unlocked);
   $('#admin-tab').textContent = unlocked ? 'Admin' : 'Progress';
