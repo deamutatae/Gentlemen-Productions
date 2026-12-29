@@ -1,10 +1,10 @@
 {
   "rules": {
     "ver": 2,
-    "pullCost": 160,
+    "pullCost": 120,
     "startGems": 3200,
-    "incomeBase": 40,
-    "incomeCapHours": 12,
+    "incomeBase": 100,
+    "incomeCapHours": 24,
     "maxFragments": 6,
     "tiers": {
       "mythic": {
@@ -21,8 +21,8 @@
         "color": "#00e5e5",
         "gems": 4,
         "base": 0.006,
-        "soft": 74,
-        "hard": 90,
+        "soft": 65,
+        "hard": 80,
         "featureChance": 0.5
       },
       "epic": {
@@ -30,7 +30,7 @@
         "color": "#8b5cff",
         "gems": 3,
         "base": 0.051,
-        "soft": 8,
+        "soft": 7,
         "hard": 10,
         "featureChance": 0.5
       },
@@ -53,28 +53,6 @@
       "rare": 30
     },
     "shopFeatured": [],
-    "gemPacks": [
-      {
-        "gems": 800,
-        "id": "small",
-        "name": "Handful of gems"
-      },
-      {
-        "gems": 3200,
-        "id": "medium",
-        "name": "Pouch of gems"
-      },
-      {
-        "gems": 8000,
-        "id": "large",
-        "name": "Chest of gems"
-      },
-      {
-        "gems": 16000,
-        "id": "huge",
-        "name": "Vault of gems"
-      }
-    ],
     "info": [
       {
         "body": "Collect **The Gentlemen**, the real people who make our shows happen, and **The Productions**, the characters we have brought to the stage.",
